@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Propietarios</h2>
+<ul class="list-group">
+  {% for propietario in propietarios %}
+    <li class="list-group-item">{{ propietario }}</li>
+  {% endfor %}
+</ul>
+{% endblock %}

@@ -1,0 +1,12 @@
+<h1>Lista de equipos</h1>
+<a href="{% url 'crear_equipo' %}">➕ Nuevo Equipo</a>
+
+<ul>
+  {% for equipo in equipos %}
+    <li>
+      {{ equipo.nombre }} - {{ equipo.propietario }}
+      <a href="{% url 'editar_equipo' equipo.id %}">✏️ Editar</a>
+      <a href="{% url 'eliminar_equipo' equipo.id %}">🗑️ Eliminar</a>
+    </li>
+  {% endfor %}
+</ul>
