@@ -1,0 +1,64 @@
+<h1>Consultas NFL</h1>
+
+<!-- Selector de equipo -->
+<form method="get">
+    <label for="equipo">Selecciona un equipo:</label>
+    <select name="equipo" id="equipo" onchange="this.form.submit()">
+        {% for equipo in equipos %}
+            <option value="{{ equipo.id }}" {% if equipo.id == equipo_seleccionado %}selected{% endif %}>
+                {{ equipo.nombre }}
+            </option>
+        {% endfor %}
+    </select>
+</form>
+
+<h2>Todos los equipos</h2>
+<ul>
+    {% for nombre in equipos_nombres %}
+        <li>{{ nombre }}</li>
+    {% endfor %}
+</ul>
+
+<h2>Todos los propietarios</h2>
+<ul>
+    {% for propietario in propietarios_nombres %}
+        <li>{{ propietario }}</li>
+    {% endfor %}
+</ul>
+
+<h2>Todos los jugadores</h2>
+<ul>
+    {% for jugador in jugadores_nombres %}
+        <li>{{ jugador }}</li>
+    {% endfor %}
+</ul>
+
+<h2>Jugadores del equipo seleccionado</h2>
+<table border="1" cellpadding="5">
+    <tr>
+        <th>Nombre</th>
+        <th>Número</th>
+        <th>Posición</th>
+    </tr>
+    {% for jugador in jugadores_equipo_detalle %}
+        <tr>
+            <td>{{ jugador.nombre }}</td>
+            <td>{{ jugador.numero }}</td>
+            <td>{{ jugador.posicion }}</td>
+        </tr>
+    {% endfor %}
+</table>
+
+<h2>Estadios</h2>
+<ul>
+    {% for estadio in estadios_info %}
+        <li>{{ estadio.nombre }} - Capacidad: {{ estadio.aforo }}</li>
+    {% endfor %}
+</ul>
+
+<h2>Propietarios y sus estadios</h2>
+<ul>
+    {% for pe in propietarios_estadios %}
+        <li>{{ pe.propietario }} - {{ pe.estadio__nombre }}</li>
+    {% endfor %}
+</ul>

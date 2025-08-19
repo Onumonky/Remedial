@@ -1,0 +1,37 @@
+<h1>Lista de Jugadores</h1>
+
+<div>
+    <strong>Filtrar por equipo:</strong>
+    <a href="?equipo=todos" {% if equipo_seleccionado == "todos" %}style="font-weight:bold"{% endif %}>Todos</a>
+    {% for equipo in equipos %}
+        |
+        <a href="?equipo={{ equipo.id }}" {% if equipo.id|stringformat:"s" == equipo_seleccionado %}style="font-weight:bold"{% endif %}>
+            {{ equipo.nombre }}
+        </a>
+    {% endfor %}
+</div>
+
+<table border="1" cellpadding="5" cellspacing="0">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Número</th>
+            <th>Posición</th>
+            <th>Equipo</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for jugador in jugadores %}
+            <tr>
+                <td>{{ jugador.nombre }}</td>
+                <td>{{ jugador.numero }}</td>
+                <td>{{ jugador.posicion }}</td>
+                <td>{{ jugador.equipo.nombre }}</td>
+            </tr>
+        {% empty %}
+            <tr>
+                <td colspan="4">No hay jugadores para este equipo</td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
